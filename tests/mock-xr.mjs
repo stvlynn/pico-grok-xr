@@ -10,6 +10,10 @@ export function installXR() {
     center: [0, -0.43, -0.66],
     size: [1.1, 0.66],
     manual: false,
+    maxWidth: 960,
+    fov: 78,
+    hz: 60,
+    floor: -1.3,
   }
   const desk = (x = 0, y = 0, z = 0) => [x + opts.center[0], y + opts.center[1], z + opts.center[2]]
   const event = (type, data) => Object.assign(new Event(type), data)
@@ -85,7 +89,7 @@ export function installXR() {
     fixedFoveation = 0
     ignoreDepthValues = true
     constructor(_, gl) {
-      const scale = Math.min(1, 960 / gl.drawingBufferWidth)
+      const scale = Math.min(1, opts.maxWidth / gl.drawingBufferWidth)
       this.framebufferWidth = Math.round(gl.drawingBufferWidth * scale)
       this.framebufferHeight = Math.round(gl.drawingBufferHeight * scale)
     }
@@ -107,7 +111,7 @@ export function installXR() {
       const head = this.getPose({ world: viewer }, base)
       const { depthNear: n, depthFar: f, baseLayer } = this.session.renderState
       const aspect = baseLayer.framebufferWidth / baseLayer.framebufferHeight
-      const k = 1 / Math.tan((39 * Math.PI) / 180)
+      const k = 1 / Math.tan((opts.fov * Math.PI) / 360)
       const projectionMatrix = new Float32Array([
         k / aspect,
         0,
@@ -187,7 +191,7 @@ export function installXR() {
     }
     async requestReferenceSpace(type) {
       if (!['local', 'viewer', 'local-floor'].includes(type)) throw unsupported()
-      const ref = new Reference(type, type === 'local-floor' ? transform([0, -1.3, 0]) : identity)
+      const ref = new Reference(type, type === 'local-floor' ? transform([0, opts.floor, 0]) : identity)
       this.refs.add(ref)
       return ref
     }
@@ -213,7 +217,7 @@ export function installXR() {
     }
     step() {
       this.raf = 0
-      const now = this.start + (++this.count * 1000) / 60
+      const now = this.start + (++this.count * 1000) / opts.hz
       const frame = new Frame(this, now)
       const callbacks = [...this.callbacks.values()]
       this.callbacks.clear()
@@ -285,7 +289,7 @@ export function installXR() {
     source.pressed = down
     if (source.gamepad)
       Object.assign(source.gamepad.buttons[0], { pressed: down, touched: down, value: Number(down) })
-    const frame = new Frame(session, session.start + (session.count * 1000) / 60)
+    const frame = new Frame(session, session.start + (session.count * 1000) / opts.hz)
     for (const type of down ? ['selectstart'] : ['select', 'selectend']) {
       session.dispatchEvent(event(type, { inputSource: source, frame }))
     }

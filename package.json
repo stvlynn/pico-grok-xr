@@ -18,9 +18,12 @@
     "start:grok": "tsx server/serve.ts --sdk",
     "pico": "node scripts/pico.mjs",
     "test:xr": "node tests/mock-xr-selftest.mjs && node tests/xr-browser.mjs",
-    "format": "prettier --write src server scripts tests public/voice-capture.js index.html vite.config.ts tsconfig.json",
+    "format": "prettier --write src server scripts tests demo public/voice-capture.js index.html vite.config.ts tsconfig.json",
     "voice:setup": "node scripts/model.mjs",
-    "gallery": "node tests/gallery.mjs"
+    "gallery": "node tests/gallery.mjs",
+    "demo": "node demo/render.mjs",
+    "demo:check": "node demo/render.mjs --check",
+    "demo:proofs": "node demo/render.mjs --proofs"
   },
   "dependencies": {
     "grok-bot-bridge": "0.1.0",

@@ -1,12 +1,22 @@
 # Mochi · Grok Bot XR
 
-在 PICO 透视画面里，把 Grok Bot 放到你手边的真实桌面。指向一位伙伴，开口提问，核对字幕后轻捏发送。回复以文字显示。可以捏住它挪个位置、用手拨一下，或旋转手腕让它打着转滚出去。
+把 Grok Bot 放到你手边的真实桌面。指向一位伙伴，开口提问，核对字幕后轻捏发送。回复悬在桌面上方。想玩一会儿？捏住星宝，转一下手腕再松开，看它滚向小芽。
 
-这是一个独立的中文 WebXR 应用，通过 PICO 浏览器运行。电脑提供本机语音识别和 Grok Bot 连接。电脑、手机上的普通页面用于预览、管理 Bot 和测试收音。沉浸模式只显示 Bot、接触阴影、手势提示与控制面板，房间和桌面来自头显透视。
+[![捏起紫色星宝，松手后它沿着桌面滚动。点击下载完整的 PICO 模拟演示](docs/media/preview.gif)](https://github.com/stvlynn/pico-grok-xr/raw/refs/heads/main/docs/media/Mochi-PICO-XR.mp4)
 
-[查看 26 款 3D 造型](docs/avatars.png) · [连接 Grok Bot 与配对头显](docs/chat.md) · [真机验收清单](docs/headset.md)
+**[下载 36 秒完整演示 · 1080p MP4](https://github.com/stvlynn/pico-grok-xr/raw/refs/heads/main/docs/media/Mochi-PICO-XR.mp4)**　[8 张高清截图](demo/README.md)　[26 款 3D 造型](docs/avatars.png)　[电脑预览](docs/preview.png)
 
-![Mochi 的电脑预览，点击麦克风即可提问](docs/preview.png)
+| 确认桌面范围 | 指向暖暖，停留约一秒 |
+| --- | --- |
+| [![核对可用区域](docs/media/thumbs/calibration.jpg)](docs/media/calibration.png) | [![指向黄色花朵造型的暖暖](docs/media/thumbs/point.jpg)](docs/media/point.png) |
+| **开口提问，读字幕回复** | **选一个新造型放到桌上** |
+| [![暖暖给出一条拍照灵感](docs/media/thumbs/subtitles.jpg)](docs/media/subtitles.png) | [![为云朵挑选蓝色](docs/media/thumbs/customize.jpg)](docs/media/customize.png) |
+
+> 视频和截图来自模拟 PICO 视角的 WebXR 运行画面。房间、手部输入和语音转写由演示脚本提供，回复采用本地示例。视频无声，尚未用 PICO 真机录制。
+
+Mochi 是独立开发的中文 WebXR 应用，运行在 PICO 浏览器里。头显透视显示你的房间和桌面，应用叠加 Bot、接触阴影、手势提示与控制面板。电脑提供本地语音识别和 Grok Bot 连接。电脑和手机上的普通页面可用于预览、管理 Bot 和测试收音。
+
+[启动项目](#在电脑上启动) · [放到真实桌面](#放到真实桌面) · [连接 Grok Bot 与配对头显](docs/chat.md) · [真机验收清单](docs/headset.md)
 
 ## 在电脑上启动
 
