@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#A8DEFF" />
+    <meta name="description" content="在 PICO 上用手势和 Grok Bot 见面。在真实桌面上移动、抛接、聊天。" />
+    <link rel="icon" href="/mochi.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Mochi · Grok Bot XR</title>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Bot 互动桌面，点选角色聊天，拖动角色抛接"></canvas>
+    <div id="hud">
+      <header>
+        <div class="brand">
+          <img src="/mochi.svg" alt="" width="42" height="42" />Mochi<span>Grok Bot XR</span>
+        </div>
+        <div class="tools">
+          <button id="connection" class="glass status" aria-label="连接设置"><i></i><span>正在连接</span></button>
+          <button id="settings" class="glass circle" aria-label="设置" title="设置">
+            <i data-lucide="settings-2"></i>
+          </button>
+          <button id="xr" class="ink">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M2 11Q2 6 6 6h12q4 0 4 5v4q0 3-3 3h-2c-3 0-3-3-5-3s-2 3-5 3H5q-3 0-3-3z" />
+              <path d="M8 10h8" /></svg
+            >放到我的桌面
+          </button>
+        </div>
+      </header>
+      <div id="labels"></div>
+      <button id="greeting" hidden aria-label="用语音和暖暖聊天">
+        <i data-lucide="mic"></i><span>点这里，跟我说话</span>
+      </button>
+      <div id="empty" hidden>
+        <h2>这里还没有 Bot</h2>
+        <p>添加一个 Bot，开始聊天吧</p>
+      </div>
+      <footer>
+        <div class="preview-note">3D 预览 · 戴上 PICO，让 Bot 来到你的真实桌面</div>
+        <div class="dock glass">
+          <button id="add"><i data-lucide="plus"></i><span>添加 Bot</span></button>
+          <span class="line"></span>
+          <button id="play" aria-haspopup="true" aria-expanded="false"><i data-lucide="dices"></i>一起玩</button>
+          <button id="reset"><i data-lucide="scan"></i>归位</button>
+          <span class="line"></span>
+          <button id="help" aria-label="玩法指南" title="玩法指南"><i data-lucide="circle-help"></i></button>
+        </div>
+        <div id="popover" class="sheet" hidden></div>
+      </footer>
+      <aside id="chat" aria-label="与 Bot 聊天" hidden></aside>
+      <dialog id="dialog" class="sheet"></dialog>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <div id="loading"><img src="/mochi.svg" alt="" /><span>正在准备 Bot…</span></div>
+    <noscript>请开启 JavaScript 后再进入。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

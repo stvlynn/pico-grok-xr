@@ -1,0 +1,45 @@
+{
+  "name": "mochi-pico-xr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "start": "tsx server/serve.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "node tests/browser.mjs && npm run test:xr && node tests/sdk-browser.mjs",
+    "login": "node scripts/login.mjs",
+    "start:grok": "tsx server/serve.ts --sdk",
+    "pico": "node scripts/pico.mjs",
+    "test:xr": "node tests/mock-xr-selftest.mjs && node tests/xr-browser.mjs",
+    "format": "prettier --write src server scripts tests public/voice-capture.js index.html vite.config.ts tsconfig.json",
+    "voice:setup": "node scripts/model.mjs",
+    "gallery": "node tests/gallery.mjs"
+  },
+  "dependencies": {
+    "grok-bot-bridge": "0.1.0",
+    "grok-bot-sdk": "https://codeload.github.com/RongleCat/grok-bot-sdk/tar.gz/42c75eb13f24630d1b689629502d4320c4219cdb",
+    "lucide": "^0.544.0",
+    "openai": "^6.0.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/three": "0.180.0",
+    "@types/webxr": "0.5.24",
+    "playwright": "1.58.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8"
+  },
+  "optionalDependencies": {
+    "sherpa-onnx-node": "^2.0.4"
+  }
+}

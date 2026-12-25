@@ -1,0 +1,10 @@
+{
+  "name":"Mochi · Grok Bot XR",
+  "short_name":"Mochi",
+  "lang":"zh-CN",
+  "description":"戴上 PICO，在你的真实桌面和 Bot 语音对话",
+  "display":"standalone",
+  "start_url":"/",
+  "theme_color":"#a8deff","background_color":"#cfefff",
+  "icons":[{"src":"/mochi.svg","type":"image/svg+xml","sizes":"any"}]
+}
